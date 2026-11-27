@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "complaint-triage"
+version = "0.1.0"
+description = "Complaint routing model for ARI3217 Task 03 (CFPB complaints, taxonomy change of 24 April 2017)"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas",
+    "pyarrow",
+    "scikit-learn",
+    "scipy",
+    "numpy",
+    "joblib",
+    "pyyaml",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "jupyterlab", "matplotlib"]
+
+[project.scripts]
+triage-train = "complaint_triage.train:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

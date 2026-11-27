@@ -1,0 +1,9 @@
+seed: 3217
+kaggle_handle: selener/consumer-complaint-database
+taxonomy_change: "2017-04-24"
+train_start: "2015-03-01"
+train_end: "2017-01-01"
+test_end: "2019-01-01"
+max_features: 300000
+response_window_days: 15
+model_dir: models
