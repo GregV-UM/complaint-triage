@@ -5,7 +5,8 @@ import pandas as pd
 import yaml
 from dotenv import load_dotenv
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+#paths are relative to the folder the command runs from (the project folder, or /app in the image)
+PROJECT_ROOT = Path.cwd()
 
 
 def load_config(path=None) -> dict:

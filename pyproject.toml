@@ -16,10 +16,14 @@ dependencies = [
     "joblib",
     "pyyaml",
     "python-dotenv",
+    "fastapi",
+    "uvicorn",
+    "psycopg[binary]",
+    "prometheus-client",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "jupyterlab", "matplotlib"]
+dev = ["pytest", "httpx", "jupyterlab", "matplotlib"]
 
 [project.scripts]
 triage-train = "complaint_triage.train:main"

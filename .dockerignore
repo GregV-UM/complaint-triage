@@ -1,0 +1,12 @@
+.venv
+.git
+.env
+data
+notebooks
+tests
+scripts
+monitoring
+db
+models/metrics.json
+**/__pycache__
+*.egg-info

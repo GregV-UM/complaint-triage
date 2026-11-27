@@ -1,5 +1,6 @@
 import json
 import logging
+import subprocess
 import sys
 import time
 
@@ -21,6 +22,15 @@ def scores(y, p) -> dict:
     return {"accuracy": round(float(accuracy_score(y, p)), 4),
             "macro_f1": round(float(f1_score(y, p, average="macro")), 4),
             "dead_label_share": round(float(np.mean(~np.isin(p, list(cw.NEW_LABELS)))), 4)}
+
+
+def git_commit() -> str:
+    try:
+        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=True)
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True).stdout.strip()
+        return out.stdout.strip() + ("-dirty" if dirty else "")
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
 
 
 def run(cfg: dict, df) -> dict:
@@ -72,7 +82,7 @@ def main() -> None:
         result = run(cfg, load_narratives(cfg))
         meta = {"model_version": "0.1.0", "crosswalk_version": cw.CROSSWALK_VERSION,
                 "taxonomy_version": cw.NEW_TAXONOMY_VERSION, "seed": cfg["seed"],
-                "max_features": cfg["max_features"], "trained_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
+                "max_features": cfg["max_features"], "git_commit": git_commit(), "trained_at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         save_router(cfg["model_dir"] / "router.joblib", result.pop("vectorizer"), result.pop("model"), meta)
         result["seconds"]["total"] = round(time.time() - t_start)
         result["meta"] = meta

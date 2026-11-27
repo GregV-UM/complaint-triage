@@ -1,0 +1,33 @@
+include:
+  - monitoring/compose.yaml
+
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: triage
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: triage
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "triage", "-d", "triage"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    image: complaint-triage:0.1
+    ports:
+      - "8888:8888"
+    environment:
+      MODEL_VERSION: "0.1"
+      DATABASE_URL: postgresql://triage:${DB_PASSWORD}@db:5432/triage
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
