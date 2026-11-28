@@ -45,14 +45,15 @@ def health():
 @app.post("/predict")
 def predict(item: Complaint):
     start = time.perf_counter()
+    meta = ROUTER["meta"]
+    #the metric times the whole request (model and database write); the stored row keeps the model time only
     with LATENCY.time():
         result = route(ROUTER, [item.text])[0]
-    latency_ms = (time.perf_counter() - start) * 1000
+        latency_ms = (time.perf_counter() - start) * 1000
+        save_prediction(item.complaint_id, len(item.text), result["label"], result["top"][0]["score"], result["top"],
+                        ROUTER["version"], meta.get("crosswalk_version"), latency_ms)
     PREDICTIONS.inc()
     INPUTS.observe(len(item.text))
-    meta = ROUTER["meta"]
-    save_prediction(item.complaint_id, len(item.text), result["label"], result["top"][0]["score"], result["top"],
-                    ROUTER["version"], meta.get("crosswalk_version"), latency_ms)
     log.info("routed complaint %s to %s (model %s)", item.complaint_id, result["label"], ROUTER["version"])
     return {"complaint_id": item.complaint_id, "label": result["label"], "top": result["top"],
             "model_version": ROUTER["version"], "crosswalk_version": meta.get("crosswalk_version"),

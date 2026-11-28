@@ -40,6 +40,8 @@ def main():
     test = df[(df.date >= cfg["taxonomy_change"]) & (df.date < cfg["test_end"])]
     n = int(args.rate * args.duration)
     sample = test.sample(n=n, random_state=cfg["seed"], replace=n > len(test))
+    #free the full table so the client does not compete with the service for memory
+    del df, test
 
     results = [None] * n
     with ThreadPoolExecutor(max_workers=32) as pool:
