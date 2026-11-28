@@ -23,7 +23,7 @@ services:
     ports:
       - "8888:8888"
     environment:
-      MODEL_VERSION: "0.1"
+      MODEL_VERSION: "0.1.0"
       DATABASE_URL: postgresql://triage:${DB_PASSWORD}@db:5432/triage
     depends_on:
       db:
