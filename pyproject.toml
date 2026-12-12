@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Complaint routing model for ARI3217 Task 03 (CFPB complaints, taxonomy change of 24 April 2017)"
 requires-python = ">=3.11"
 dependencies = [
+    "mlflow-skinny==3.17.2",
     "pandas",
     "pyarrow",
     "scikit-learn",
@@ -26,6 +27,8 @@ dependencies = [
 dev = ["pytest", "httpx", "jupyterlab", "matplotlib"]
 
 [project.scripts]
+complaint-track = "complaint_triage.track:main"
+complaint-gate = "complaint_triage.evaluate:main"
 triage-train = "complaint_triage.train:main"
 
 [tool.setuptools.packages.find]

@@ -7,3 +7,15 @@ test_end: "2019-01-01"
 max_features: 300000
 response_window_days: 15
 model_dir: models
+
+#frozen holdout: every narrative from the taxonomy change to test_end, cut once and never edited
+#if the file's sha256 no longer matches, the gate refuses to run (exit code 2)
+holdout_path: holdout/holdout_manifest.csv
+holdout_start: "2017-04-24"
+holdout_sha256: "ea78ed0275f2f19e387830fae8eea98ecae969780012f5baddd81c45e45945e8"
+
+#mlflow: MLFLOW_TRACKING_URI in .env overrides tracking_uri
+mlflow:
+  tracking_uri: http://localhost:5000
+  experiment: complaint_triage
+  model_name: complaint_router

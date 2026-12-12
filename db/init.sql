@@ -10,3 +10,4 @@ CREATE TABLE IF NOT EXISTS predictions (
     crosswalk_version TEXT,
     latency_ms REAL
 );
+CREATE DATABASE mlflow;
