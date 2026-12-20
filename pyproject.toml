@@ -29,6 +29,7 @@ dev = ["pytest", "httpx", "jupyterlab", "matplotlib"]
 [project.scripts]
 complaint-track = "complaint_triage.track:main"
 complaint-gate = "complaint_triage.evaluate:main"
+complaint-registry = "complaint_triage.registry:main"
 triage-train = "complaint_triage.train:main"
 
 [tool.setuptools.packages.find]
