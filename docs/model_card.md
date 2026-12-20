@@ -28,10 +28,11 @@ Gate: macro-F1 at least 0.55, the score of the crosswalked predictions fix (see 
 - Labels are chosen by the consumer, so some are wrong.
 - The next change to the regulator's categories will break it again, as April 2017 broke the model before it.
 
-## Monitoring (draft: thresholds to be confirmed by the drift figure)
-- Monthly PSI of the predicted category mix against the first holdout month.
-- Monthly macro-F1 and worst category F1 on a labelled sample of complaints.
-- Retrain when the regulator publishes a new taxonomy, without waiting for the scores to drop.
+## Monitoring
+- Alert: the PSI of the predicted category mix against the training mix is above 0.25 in a month. It needs no labels. On the holdout it fired in 2 of 21 months: Sep 2017 (0.585, the Equifax breach) and Nov 2018 (0.277). An alert means investigate, not retrain: Sep 2017 was the model's best month (macro-F1 0.753).
+- Retraining trigger, whichever comes first: the regulator publishes a new taxonomy (retrain before it takes effect); monthly macro-F1 on a labelled sample below 0.68 two months running; or worst category F1 below 0.45 two months running. The lowest values in 21 holdout months were 0.700 and 0.455.
+- Not used for alerts: the PSI of the true category mix is above 0.25 in 18 of 21 months, because complaints have moved on since 2016 without hurting the model.
+- Evidence: `docs/drift.png` and `docs/drift_monthly.csv`, MLflow run `244774447fbf430fbaea78ef72c4b32b`.
 
 ## Rollback
 - `champion` is version 2. `fallback` is version 1 (the old model with crosswalked predictions; macro-F1 0.557).
