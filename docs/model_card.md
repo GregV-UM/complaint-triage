@@ -37,6 +37,8 @@ Gate: macro-F1 at least 0.55, the score of the crosswalked predictions fix (see 
 - `champion` is version 2. `fallback` is version 1 (the old model with crosswalked predictions; macro-F1 0.557).
 - Promotions: the Support Team Lead approves, after consulting the model owner.
 - Rollbacks: the engineer on call may move `champion` to the last approved version at once, without waiting, and reports it to the Support Team Lead the next working day.
-- How: `complaint-registry alias champion 1`, then `complaint-registry show` to check.
-- Warning: version 1 never predicts vehicle loans (F1 0.000). During a rollback, all vehicle loan complaints go to the payday loans team, which must be told to pass them on.
-- Known gap: the API does not yet load the champion from the registry, so after moving the alias the service must be redeployed with that version.
+- Model owner: Gregory Vella. Support Team Lead: approves promotions.
+- When to roll back: two or more teams report misrouted complaints on the same day, or the monthly macro-F1 on the labelled sample falls below the gate threshold (0.55).
+- How: `complaint-registry alias champion 1`, then `complaint-registry show` must list `champion` against version 1.
+- Who tells the payday loans team: the engineer on call, by email to the payday loans team lead at the time of the rollback. Version 1 never predicts vehicle loans (F1 0.000), so all vehicle loan complaints will reach that team and must be passed on.
+- Known gap: the API does not yet load the champion from the registry; it serves the model built into its image. Until it does, moving the alias records the decision but the live service keeps running version 2. The engineer on call must call the model owner, who builds and deploys the version 1 image. Planned fix: the API loads `complaint_router@champion` at start-up and reports the version it serves, so a rollback becomes the alias move plus `docker compose restart api`.
