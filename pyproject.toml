@@ -24,12 +24,15 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "httpx", "jupyterlab", "matplotlib"]
+dev = [
+    "ruff>=0.15",
+    "pandera>=0.30","pytest", "httpx", "jupyterlab", "matplotlib"]
 
 [project.scripts]
 complaint-track = "complaint_triage.track:main"
 complaint-gate = "complaint_triage.evaluate:main"
 complaint-registry = "complaint_triage.registry:main"
+complaint-validate = "complaint_triage.validate:main"
 triage-train = "complaint_triage.train:main"
 
 [tool.setuptools.packages.find]
@@ -37,3 +40,10 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 130
+
+[tool.ruff.lint]
+#pinned rule set, so a ruff upgrade cannot change what the pipeline checks
+select = ["E4", "E7", "E9", "F"]
