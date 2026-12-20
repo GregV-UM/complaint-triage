@@ -42,9 +42,18 @@ def _macro_f1(yc, pc, k) -> float:
     return float(f1[present].mean())
 
 
+def _worst_class_f1(yc, pc, k) -> float:
+    #lowest f1 of any category in the truth: shows a team that gets almost none of its complaints
+    cm = np.bincount(yc * k + pc, minlength=k * k).reshape(k, k)
+    total = cm.sum(axis=1) + cm.sum(axis=0)
+    f1 = np.divide(2 * np.diag(cm).astype(float), total, out=np.zeros(k), where=total > 0)
+    return float(f1[cm.sum(axis=1) > 0].min())
+
+
 METRICS = {
     "accuracy": lambda yc, pc, k: float(np.mean(yc == pc)),
     "macro_f1": _macro_f1,
+    "worst_f1": _worst_class_f1,
 }
 
 

@@ -19,3 +19,8 @@ mlflow:
   tracking_uri: http://localhost:5000
   experiment: complaint_triage
   model_name: complaint_router
+
+#quality gate (see docs/adr/0001-gate-metric.md): a candidate must be at least as good as
+#the crosswalked predictions fix, which the bank can deploy in minutes without retraining
+gate_metric: macro_f1
+gate_threshold: 0.55
